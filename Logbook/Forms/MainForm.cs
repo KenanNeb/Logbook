@@ -1,10 +1,13 @@
-﻿using Logbook.Ropository;
+﻿using Logbook.Models;
+using Logbook.Ropository;
 
 namespace Logbook.Forms;
 
 public partial class MainForm : Form
 {
     public Predicate<int> ChangeTotalScore { get; set; }
+
+    private readonly LessonMaterials _materials = new();
 
 
     public MainForm()
@@ -80,6 +83,25 @@ public partial class MainForm : Form
                 }
         }
 
+    }
+
+
+    // İlk dəfə birbaşa fayl seçilir, sonra isə əlavə olunanların siyahısı açılır
+    private void btn_add_material_Click(object sender, EventArgs e)
+    {
+        if (_materials.Count == 0)
+        {
+            MaterialsForm.PickFiles(this, _materials);
+        }
+        else
+        {
+            using var form = new MaterialsForm(_materials, lbl_lesson_subject.Text);
+            form.ShowDialog(this);
+        }
+
+        btn_add_material.Text = _materials.Count == 0
+            ? "MATERİAL ƏLAVƏ ETMƏK"
+            : $"MATERİALLAR ({_materials.Count})";
     }
 
 

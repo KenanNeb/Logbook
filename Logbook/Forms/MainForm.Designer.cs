@@ -161,6 +161,7 @@ partial class MainForm
             this.btn_add_material.TabIndex = 1;
             this.btn_add_material.Text = "MATERİAL ƏLAVƏ ETMƏK";
             this.btn_add_material.UseVisualStyleBackColor = false;
+            this.btn_add_material.Click += new System.EventHandler(this.btn_add_material_Click);
             // 
             // btn_edit
             // 
