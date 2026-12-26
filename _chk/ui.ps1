@@ -1,7 +1,7 @@
 ﻿Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Windows.Forms,System.Drawing
 Add-Type @"
 using System; using System.Runtime.InteropServices;
-public class M { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int cx,int cy,uint f); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);}
+public class M { [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h,int c); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int cx,int cy,uint f); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);}
 "@
 $AE=[System.Windows.Automation.AutomationElement]; $TS=[System.Windows.Automation.TreeScope]
 New-Item -ItemType Directory -Force _shots | Out-Null
@@ -21,3 +21,5 @@ function Texts($w){ $c=New-Object System.Windows.Automation.PropertyCondition($A
 function Shot($name){ $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $m=New-Object Drawing.Bitmap $b.Width,$b.Height; $g=[Drawing.Graphics]::FromImage($m); $g.CopyFromScreen(0,0,0,0,$m.Size); $m.Save("$pwd/_shots/$name.png"); $g.Dispose(); $m.Dispose() }
 function Keys($t){ [System.Windows.Forms.SendKeys]::SendWait($t); Start-Sleep -Milliseconds 400 }
 function Done(){ "RESULT failures=$script:fail" }
+
+try{ Set-DisplayResolution -Width 1920 -Height 1080 -Force; Start-Sleep 2 }catch{ "resolution: $_" }
